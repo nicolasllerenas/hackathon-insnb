@@ -17,3 +17,7 @@ __pycache__/
 *.pptx
 *.zip
 *.npz
+/entregables/
+/.agents/
+/.claude/
+/.impeccable/
