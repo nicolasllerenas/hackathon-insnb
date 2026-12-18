@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Icono } from "./Iconos";
 
 export interface PasoTour {
   texto: string;
@@ -104,16 +105,16 @@ export function Tour({ pasos, alTerminar }: Props) {
         <div className="texto" aria-live="polite" dangerouslySetInnerHTML={{ __html: paso.texto }} />
         <div className="controles">
           <button type="button" className="boton fantasma chico" onClick={() => ir(-1)} disabled={indice === 0}>
-            ◀ Atrás
+            <Icono nombre="flecha_izq" /> Atrás
           </button>
           <button type="button" className="boton chico" onClick={() => setPausado((p) => !p)}>
-            {pausado ? "▶ Seguir" : "⏸ Pausa"}
+            {pausado ? <><Icono nombre="jugar" /> Seguir</> : <><Icono nombre="pausa" /> Pausa</>}
           </button>
           <button type="button" className="boton fantasma chico" onClick={() => ir(1)}>
-            Siguiente ▶
+            Siguiente <Icono nombre="flecha_der" />
           </button>
           <button type="button" className="boton fantasma chico" onClick={() => terminar.current()} aria-label="Salir del recorrido">
-            ✕ Salir
+            <Icono nombre="cerrar" /> Salir
           </button>
         </div>
       </div>

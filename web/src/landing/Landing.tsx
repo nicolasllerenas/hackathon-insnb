@@ -1,5 +1,7 @@
 import "../estilos/landing.css";
 import { Link } from "react-router";
+import { Icono } from "../componentes/Iconos";
+import { Logo } from "../componentes/Logo";
 import { maullido } from "../sonido/sintetizador";
 
 export function Landing() {
@@ -9,22 +11,7 @@ export function Landing() {
       <main className="contenedor-portada">
         <header className="encabezado-portada">
           <button type="button" className="gato-portada" onClick={() => maullido({ tono: 560 + Math.random() * 80 })} aria-label="Tocar al michi">
-            <svg viewBox="0 0 192 192" aria-hidden="true">
-              <path d="M52 66 L44 22 L84 46 Z" fill="#A79FC0" />
-              <path d="M140 66 L148 22 L108 46 Z" fill="#A79FC0" />
-              <path d="M58 60 L54 34 L76 48 Z" fill="#FF9EC7" opacity=".8" />
-              <path d="M134 60 L138 34 L116 48 Z" fill="#FF9EC7" opacity=".8" />
-              <ellipse cx="96" cy="104" rx="62" ry="54" fill="#DCD6E8" />
-              <rect x="54" y="82" width="84" height="38" rx="19" fill="#1B1030" />
-              <g className="ojos">
-                <ellipse cx="76" cy="101" rx="12" ry="13" fill="#22D3EE" />
-                <ellipse cx="116" cy="101" rx="12" ry="13" fill="#22D3EE" />
-                <ellipse cx="76" cy="101" rx="5" ry="10" fill="#0B0518" />
-                <ellipse cx="116" cy="101" rx="5" ry="10" fill="#0B0518" />
-              </g>
-              <path d="M87 128 L105 128 L96 140 Z" fill="#A855F7" />
-              <circle className="brillo" cx="96" cy="132" r="22" fill="#22D3EE" opacity=".18" />
-            </svg>
+            <Logo />
           </button>
           <h1>MichiCheck</h1>
           <p className="lema">Un gato de juguete que vive en casa del paciente y avisa al hospital cuando algo cambia.</p>
@@ -34,10 +21,10 @@ export function Landing() {
         <div className="tarjetas-portada">
           <a className="tarjeta-portada nino" href="/michi/">
             <span className="emoji" aria-hidden="true">
-              🐱
+              <Icono nombre="gato" />
             </span>
-            <span className="quien">Lo usa el niño</span>
             <h2>Mi michi</h2>
+            <span className="quien">Para el niño y su familia, en el celular</span>
             <p>Maúlla cuando toca control. Si el niño le pone el dedo en la nariz, mide sus defensas en un minuto.</p>
             <span className="ir">
               Abrir la app <span aria-hidden="true">→</span>
@@ -45,10 +32,10 @@ export function Landing() {
           </a>
           <Link className="tarjeta-portada equipo" to="/insn">
             <span className="emoji" aria-hidden="true">
-              🏥
+              <Icono nombre="estetoscopio" />
             </span>
-            <span className="quien">Lo usa el equipo del INSN</span>
             <h2>Consola clínica</h2>
+            <span className="quien">Para Hematología del INSN San Borja</span>
             <p>Los pacientes ordenados por urgencia, con la trayectoria de cada uno, el estado del juguete, la base de datos y la salida al sistema del hospital.</p>
             <span className="ir">
               Abrir la consola <span aria-hidden="true">→</span>
@@ -58,10 +45,10 @@ export function Landing() {
 
         <div className="acciones-portada">
           <a className="boton" href="/michi/?demo=1">
-            ▶ Demo de la app
+            <Icono nombre="jugar" /> Demo de la app
           </a>
           <Link className="boton fantasma" to="/insn?demo=1">
-            ▶ Demo de la consola
+            <Icono nombre="jugar" /> Demo de la consola
           </Link>
         </div>
 
@@ -86,7 +73,7 @@ export function Landing() {
         </dl>
 
         <section className="arquitectura-portada" aria-label="Cómo está construido">
-          <span className="rotulo-portada">Cómo está construido</span>
+          <h2 className="rotulo-portada">Cómo está construido</h2>
           <ul>
             <li>Servicio clínico</li>
             <li>Servicio de dispositivos</li>

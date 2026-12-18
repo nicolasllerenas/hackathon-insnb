@@ -6,6 +6,7 @@ import { Chispa } from "../componentes/Graficos";
 import { Cargando, PanelError } from "../componentes/Estados";
 import { InsigniaEnlace, InsigniaEstado } from "../componentes/Insignia";
 import { nombreCompleto, usePanel, type FilaPaciente } from "./panel";
+import { Icono, Pictograma } from "../componentes/Iconos";
 
 type Filtro = "todos" | "priorizable" | "grave" | "sin_contacto" | "no_viaja";
 
@@ -54,7 +55,7 @@ export function Tablero() {
           <p>Ordenado por lo que no puede esperar, no por fecha. El estado lo fija el tamizaje; la fiebre y el silencio del michi solo pueden subirlo.</p>
         </div>
         <Link to="/insn/enrolar" className="boton">
-          ＋ Entregar michi
+          <Icono nombre="mas" /> Entregar michi
         </Link>
       </div>
 
@@ -132,7 +133,7 @@ function TarjetaPaciente({ fila }: { fila: FilaPaciente }) {
     <Link to={`/insn/pacientes/${encodeURIComponent(p.id)}`} className={`tarjeta-paciente ${ev.estado}`} data-paciente={p.id}>
       <div className="fila-tarjeta">
         <span className="avatar" aria-hidden="true">
-          {p.sexo === "F" ? "👧" : "👦"}
+          <Pictograma de={p.sexo === "F" ? "👧" : "👦"} />
         </span>
         <div className="identidad">
           <h3>{nombreCompleto(p)}</h3>

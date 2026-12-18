@@ -1,3 +1,4 @@
+import "@fontsource/bungee";
 import "../estilos/consola.css";
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router";
@@ -20,27 +21,27 @@ import { usePanel } from "./panel";
 import { RedNacional } from "./RedNacional";
 import { Tablero } from "./Tablero";
 import { crearPasosTour } from "./tour";
+import { Logo } from "../componentes/Logo";
+import { Icono } from "../componentes/Iconos";
 
 function Navegacion() {
   const { filas } = usePanel();
   const urgentes = filas.filter((f) => f.evaluacion.estado !== "estable").length;
   const enlaces: [string, string, string, number | null, boolean][] = [
-    ["/insn", "Tablero", "▦", filas.length, false],
-    ["/insn/alertas", "Cola de atención", "◆", urgentes, true],
-    ["/insn/enrolar", "Entregar michi", "＋", null, false],
-    ["/insn/dispositivos", "Dispositivos", "◎", null, false],
-    ["/insn/investigacion", "Investigación", "∑", null, false],
-    ["/insn/red", "Red nacional", "⌖", null, false],
-    ["/insn/galenus", "Galenus · HL7", "⇄", null, false],
-    ["/insn/datos", "Base de datos", "⛁", null, false],
+    ["/insn", "Tablero", "tablero", filas.length, false],
+    ["/insn/alertas", "Cola de atención", "sirena", urgentes, true],
+    ["/insn/enrolar", "Entregar michi", "mas", null, false],
+    ["/insn/dispositivos", "Dispositivos", "antena", null, false],
+    ["/insn/investigacion", "Investigación", "grafico", null, false],
+    ["/insn/red", "Red nacional", "red", null, false],
+    ["/insn/galenus", "Galenus · HL7", "intercambio", null, false],
+    ["/insn/datos", "Base de datos", "base_datos", null, false],
   ];
   return (
     <nav className="navegacion" aria-label="Secciones de la consola">
       {enlaces.map(([ruta, texto, icono, cuenta, alerta]) => (
         <NavLink key={ruta} to={ruta} end={ruta === "/insn"} className={({ isActive }) => (isActive ? "activo" : "")}>
-          <span className="icono" aria-hidden="true">
-            {icono}
-          </span>
+          <Icono nombre={icono} />
           <span className="texto">{texto}</span>
           {cuenta !== null && cuenta > 0 ? <span className={`cuenta${alerta ? " alerta" : ""}`}>{cuenta}</span> : null}
         </NavLink>
@@ -90,7 +91,7 @@ export default function Consola() {
       <header className="cabecera">
         <a className="marca" href="/">
           <span className="logo" aria-hidden="true">
-            🐱
+            <Logo />
           </span>
           <span>
             <b>MichiCheck</b>
@@ -120,7 +121,7 @@ export default function Consola() {
               setTour(true);
             }}
           >
-            ▶ Demo guiada
+            <Icono nombre="jugar" /> Demo guiada
           </button>
         ) : null}
       </header>

@@ -8,6 +8,7 @@ import { Cargando, PanelError } from "../componentes/Estados";
 import { useAccion, useMensajes } from "../datos/consultas";
 import { useDatos } from "../datos/contexto";
 import { nombreCompleto, usePanel } from "./panel";
+import { Pictograma } from "../componentes/Iconos";
 
 const FECHA_HORA = new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
@@ -89,7 +90,7 @@ export function Galenus() {
         </div>
       </div>
       <div className="franja info">
-        <span className="e">🔒</span>
+        <span className="e"><Pictograma de="🔒" /></span>
         <span>
           El resultado viaja siempre <b>preliminar</b>, con el método explícito y la nota de que no es un hemograma. Los datos simulados se marcan como tales en el
           propio mensaje.

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { mensajeDeError } from "@compartido/errores";
+import { Icono, Pictograma } from "./Iconos";
 
 type TipoAviso = "info" | "exito" | "error";
 
@@ -42,10 +43,10 @@ export function ProveedorAvisos({ children }: { children: ReactNode }) {
       <div className="avisos" role="status" aria-live="polite">
         {avisos.map((a) => (
           <div key={a.id} className={`aviso ${a.tipo}`}>
-            <span aria-hidden="true">{ICONO[a.tipo]}</span>
+            <span aria-hidden="true" className="aviso-icono"><Pictograma de={ICONO[a.tipo]} /></span>
             <span>{a.texto}</span>
             <button type="button" onClick={() => quitar(a.id)} aria-label="Descartar aviso">
-              ×
+              <Icono nombre="cerrar" />
             </button>
           </div>
         ))}

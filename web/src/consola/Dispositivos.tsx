@@ -11,6 +11,7 @@ import { robot } from "../robot/conexion";
 import { aEntradaLatido, DESCRIPCION_ORDEN, ORDENES, type Orden } from "../robot/protocolo";
 import { useAlLatido, useRobot } from "../robot/useRobot";
 import { nombreCompleto, usePanel } from "./panel";
+import { Icono, Pictograma } from "../componentes/Iconos";
 
 function LineaDeLatido({ enlace }: { enlace: "en_linea" | "intermitente" | "sin_contacto" }) {
   const camino =
@@ -113,7 +114,7 @@ export function Dispositivos() {
         {instante.error ? <div className="franja alerta">{instante.error}</div> : null}
         {!serie && instante.estado === "conectado" ? (
           <div className="franja ambar">
-            <span className="e">⚠️</span>
+            <span className="e"><Pictograma de="⚠️" /></span>
             <span>Elija la serie del michi conectado para que sus latidos se guarden.</span>
           </div>
         ) : null}
@@ -153,7 +154,7 @@ export function Dispositivos() {
             instante.registro.slice(-14).map((l) => (
               <div key={l.id} className={`linea-serial ${l.tipo}`}>
                 <span className="num">{new Date(l.momento).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}</span>
-                <span className="dir">{l.tipo === "entrada" ? "←" : l.tipo === "salida" ? "→" : "·"}</span>
+                <span className="dir">{l.tipo === "entrada" ? <Icono nombre="flecha_izq" /> : l.tipo === "salida" ? <Icono nombre="flecha_der" /> : "·"}</span>
                 <span className="txt">{l.texto}</span>
               </div>
             ))

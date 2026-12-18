@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { mensajeDeError } from "@compartido/errores";
+import { Pictograma } from "./Iconos";
 
 export function Cargando({ texto = "Cargando…" }: { texto?: string }) {
   return (
@@ -16,7 +17,7 @@ export function PanelError({ error, accion }: { error: unknown; accion?: ReactNo
   return (
     <div className="franja alerta" role="alert">
       <span className="e" aria-hidden="true">
-        ⚠️
+        <Pictograma de="⚠️" />
       </span>
       <div>
         <b>No se pudo cargar la información.</b> {mensajeDeError(error)}

@@ -14,6 +14,7 @@ import { InsigniaEnlace, InsigniaEstado, FORMA_ESTADO } from "../componentes/Ins
 import { useAccion, useLatidos } from "../datos/consultas";
 import { ModalCita, ModalConfirmar, ModalHemograma, ModalReferencia, ModalResponder, ModalTamizajeManual, ModalTeleconsulta } from "./modales";
 import { nombreCompleto, usePanel } from "./panel";
+import { Icono, Pictograma } from "../componentes/Iconos";
 
 type Pestana = "tamizajes" | "hemogramas" | "citas" | "teleconsultas" | "michi";
 type ModalFicha = "teleconsulta" | "referencia" | "hemograma" | "cita" | "tamizaje" | "eliminar" | null;
@@ -99,7 +100,7 @@ export function FichaPaciente() {
     <div className="pagina ficha">
       <div className="cabecera-ficha">
         <span className="avatar grande" aria-hidden="true">
-          {p.sexo === "F" ? "👧" : "👦"}
+          <Pictograma de={p.sexo === "F" ? "👧" : "👦"} />
         </span>
         <div className="identidad">
           <h1>{nombreCompleto(p)}</h1>
@@ -142,7 +143,7 @@ export function FichaPaciente() {
 
       {ev.escaladoPorFiebre ? (
         <div className="franja alerta" id="franjaFiebre">
-          <span className="e">🌡️</span>
+          <span className="e"><Pictograma de="🌡️" /></span>
           <span>
             <b>Fiebre de {ultimo?.temperaturaC?.toFixed(1)} °C con tamizaje compatible con neutropenia.</b> Se maneja como neutropenia febril: antibiótico de amplio
             espectro en la primera hora. La fiebre escala el estado y nunca lo rebaja.
@@ -151,7 +152,7 @@ export function FichaPaciente() {
       ) : null}
       {silencio ? (
         <div className="franja alerta" id="franjaSilencio">
-          <span className="e">📵</span>
+          <span className="e"><Pictograma de="📵" /></span>
           <span>
             <b>El michi lleva {Math.round((michi?.salud.horasDeSilencio ?? 0) / 24)} días sin comunicarse.</b> Es la señal de abandono más temprana del sistema:
             llega antes que la cita perdida. {michi?.salud.conducta}
@@ -160,7 +161,7 @@ export function FichaPaciente() {
       ) : null}
       {ev.referenciaSugerida ? (
         <div className="franja ambar">
-          <span className="e">🚌</span>
+          <span className="e"><Pictograma de="🚌" /></span>
           <span>
             La familia no puede viajar a Lima. Si hace falta atención presencial, el destino propuesto es <b>{ev.referenciaSugerida.destino.nombre}</b> (
             {ev.referenciaSugerida.destino.ciudad}), que evita {Math.round(ev.referenciaSugerida.horasDeViajeEvitadas)} h de viaje.
@@ -416,7 +417,7 @@ export function FichaPaciente() {
                   </span>
                 </header>
                 <p>{t.pregunta}</p>
-                {t.respuesta ? <p className="respuesta">↳ {t.respuesta}</p> : null}
+                {t.respuesta ? <p className="respuesta"><Icono nombre="retorno" /> {t.respuesta}</p> : null}
                 <div className="botonera">
                   {t.estado !== "cerrada" ? (
                     <button type="button" className="boton chico" onClick={() => setRespondiendo(t)}>
@@ -510,7 +511,7 @@ export function FichaPaciente() {
                 {alertas.slice(0, 14).map((a) => (
                   <li key={a.id}>
                     <span className="num">{FECHA_HORA.format(a.programada)}</span>
-                    <span className={`canal ${a.canal}`}>{a.canal === "juguete" ? "🐱 juguete" : "📱 app"}</span>
+                    <span className={`canal ${a.canal}`}>{a.canal === "juguete" ? <><Pictograma de="🐱" /> juguete</> : <><Pictograma de="📱" /> app</>}</span>
                     <span>{a.titulo}</span>
                   </li>
                 ))}

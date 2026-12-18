@@ -1,6 +1,7 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/bungee";
 import "./estilos/base.css";
 import { lazy, StrictMode, Suspense } from "react";
 import { BrowserRouter, Link, Route, Routes } from "react-router";

@@ -1,3 +1,4 @@
+import { Icono, Pictograma } from "../componentes/Iconos";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { EntradaTamizaje, Referencia, Tamizaje, Teleconsulta } from "@compartido/contratos/clinica";
 import { sembrado, normal } from "@compartido/dominio/aleatorio";
@@ -241,7 +242,9 @@ export function FlujoTamizaje(p: Props) {
             ] as const
           ).map(([valor, emoji, texto]) => (
             <button key={valor} type="button" role="radio" aria-checked={fiebre === valor} className={`opcion${fiebre === valor ? " elegida" : ""}`} onClick={() => setFiebre(valor)}>
-              <span aria-hidden="true">{emoji}</span>
+              <span aria-hidden="true">
+                <Pictograma de={emoji} />
+              </span>
               {texto}
             </button>
           ))}
@@ -254,7 +257,9 @@ export function FlujoTamizaje(p: Props) {
         ) : null}
         {fiebre === "si" && Number(temperatura) >= 38 ? (
           <div className="franja alerta">
-            <span className="e">🚑</span>
+            <span className="e">
+              <Pictograma de="🚑" />
+            </span>
             <span>
               Con 38 °C o más, <b>vayan a emergencias ya</b>, sin esperar el resultado. El michi igual va a avisar al INSN.
             </span>
@@ -262,7 +267,9 @@ export function FlujoTamizaje(p: Props) {
         ) : null}
         {fiebre === "nose" ? (
           <div className="franja info">
-            <span className="e">ℹ️</span>
+            <span className="e">
+              <Pictograma de="ℹ️" />
+            </span>
             <span>Si el niño se siente caliente, decaído o con escalofríos, trátenlo como fiebre y llamen al hospital.</span>
           </div>
         ) : null}
@@ -313,7 +320,7 @@ export function FlujoTamizaje(p: Props) {
             onContextMenu={(e) => e.preventDefault()}
             aria-label="Mantén presionado para medir"
           >
-            🫆
+            <Icono nombre="huella" />
           </button>
         </div>
         <div className="cuenta" aria-live="polite">
@@ -339,8 +346,8 @@ export function FlujoTamizaje(p: Props) {
         <h2>{p.nombreMichi} está pensando…</h2>
         <p>Estabiliza la imagen, mide la velocidad de la sangre y cuenta los huecos ópticos que dejan las células blancas al pasar.</p>
         <div className="sensor-zona">
-          <div className="huella activa" aria-hidden="true" style={{ fontSize: 44 }}>
-            🔬
+          <div className="huella activa" aria-hidden="true">
+            <Icono nombre="lupa" />
           </div>
         </div>
         <div className="cuenta" aria-live="polite">
@@ -356,7 +363,9 @@ export function FlujoTamizaje(p: Props) {
         <div className="flujo">
           <h2>No pude guardar el tamizaje</h2>
           <div className="franja alerta">
-            <span className="e">⚠️</span>
+            <span className="e">
+              <Pictograma de="⚠️" />
+            </span>
             <span>{error ?? "Error desconocido"}</span>
           </div>
           <p>Si el niño tiene fiebre o se ve mal, no esperen: llamen al hospital o vayan a emergencias.</p>
@@ -376,7 +385,7 @@ export function FlujoTamizaje(p: Props) {
       <div className="flujo">
         <div className={`resultado ${resultado.estado}`}>
           <div className="emblema" aria-hidden="true">
-            {t.emblema}
+            <Pictograma de={t.emblema} />
           </div>
           <div className="titulo">{t.titulo}</div>
           <p>{frase}</p>
@@ -403,12 +412,16 @@ export function FlujoTamizaje(p: Props) {
         </div>
         {resultado.escaladoPorFiebre ? (
           <div className="franja alerta">
-            <span className="e">🌡️</span>
+            <span className="e">
+              <Pictograma de="🌡️" />
+            </span>
             <span>Hubo fiebre: la fiebre sube la alerta y nunca la baja.</span>
           </div>
         ) : null}
         <div className={`franja ${resultado.estado === "estable" ? "ok" : "alerta"}`}>
-          <span className="e">{resultado.estado === "estable" ? "✅" : "📞"}</span>
+          <span className="e">
+            <Pictograma de={resultado.estado === "estable" ? "✅" : "📞"} />
+          </span>
           <span>{t.conducta}</span>
         </div>
         <div className="nota">{t.nota}</div>
@@ -433,7 +446,9 @@ export function FlujoTamizaje(p: Props) {
         <div className="flujo">
           <h2>Teleconsulta enviada</h2>
           <div className={`franja ${urgente ? "alerta" : "info"}`}>
-            <span className="e">{urgente ? "🚑" : "👩‍⚕️"}</span>
+            <span className="e">
+            <Pictograma de={urgente ? "🚑" : "👩‍⚕️"} />
+          </span>
             <span>{urgente ? "Prioridad alta: respuesta en menos de 15 minutos y el ingreso por emergencia ya está habilitado." : "El médico asignado responde hoy, en menos de 6 horas."}</span>
           </div>
           <div className="datos">
@@ -457,7 +472,9 @@ export function FlujoTamizaje(p: Props) {
         <h2>{urgente ? "Teleconsulta prioritaria" : "Teleconsulta"}</h2>
         <p>El resultado, la etapa del tratamiento y los datos de contacto viajan al INSN San Borja.</p>
         <div className={`franja ${urgente ? "alerta" : "info"}`}>
-          <span className="e">{urgente ? "🚑" : "👩‍⚕️"}</span>
+          <span className="e">
+            <Pictograma de={urgente ? "🚑" : "👩‍⚕️"} />
+          </span>
           <span>{urgente ? "Además de la teleconsulta se habilita el ingreso por emergencia." : "El médico asignado responde el mismo día."}</span>
         </div>
         <p className="pregunta">¿Pueden viajar a Lima si el médico lo indica?</p>
@@ -486,7 +503,9 @@ export function FlujoTamizaje(p: Props) {
         </div>
         {r.horasEvitadas > 0 ? (
           <div className="franja ok">
-            <span className="e">🚌</span>
+            <span className="e">
+              <Pictograma de="🚌" />
+            </span>
             <span>
               Se evitan unas <b>{Math.round(r.horasEvitadas)} horas</b> de viaje ida y vuelta a Lima.
             </span>

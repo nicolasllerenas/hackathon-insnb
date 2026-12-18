@@ -21,6 +21,8 @@ import { campanita, maullido, ronroneo, tono, vibrar } from "../sonido/sintetiza
 import { Confeti } from "./Confeti";
 import { FRASES_AL_TOCAR, LECCIONES, LOGROS, PRENDAS, SENALES_DE_ALARMA } from "./contenido";
 import { Gato } from "./Gato";
+import { Logo } from "../componentes/Logo";
+import { Icono, Pictograma, sinEmojis } from "../componentes/Iconos";
 import {
   alimentar,
   aprenderLeccion,
@@ -482,7 +484,7 @@ export function AppMichi() {
     const r = aprenderLeccion(juegoRef.current, l.id);
     if (r.nuevo) {
       fijar(revisarLogros(r.estado, datos?.tamizajes.length ?? 0));
-      celebrar("🎓", `¡Lección aprendida! +${r.premio} 🐟`);
+      celebrar("🎓", `¡Lección aprendida! +${r.premio} pescaditos`);
     }
   };
 
@@ -639,18 +641,18 @@ export function AppMichi() {
       <header className="cabecera-michi">
         <div className="marca">
           <span className="logo" aria-hidden="true">
-            🐱
+            <Logo />
           </span>
           <div>
-            <b>MichiCheck</b>
-            <small>{datos ? `Michi de ${datos.nombres}` : "Mi michi"}</small>
+            <b>{juego.nombreMichi}</b>
+            <small>{datos ? `de ${datos.nombres}` : "MichiCheck"}</small>
           </div>
         </div>
         <span className="chip moneda" aria-label={`${juego.monedas} pescaditos`}>
-          🐟 <span className="n">{juego.monedas}</span>
+          <Icono nombre="pez" /> <span className="n">{juego.monedas}</span>
         </span>
         <span className="chip racha" aria-label={`Racha de ${juego.racha} días`}>
-          🔥 <span className="n">{juego.racha}</span>
+          <Icono nombre="llama" /> <span className="n">{juego.racha}</span>
         </span>
         {!tour ? (
           <button
@@ -661,7 +663,7 @@ export function AppMichi() {
               setTour(true);
             }}
           >
-            ▶ DEMO
+            <Icono nombre="jugar" /> Demo
           </button>
         ) : null}
       </header>
@@ -694,34 +696,34 @@ export function AppMichi() {
               <div className="corazones" aria-hidden="true">
                 {corazones.map((c) => (
                   <span key={c.id} style={{ left: `${c.left}%`, top: `${c.top}%`, animationDelay: `${c.delay}s` }}>
-                    {c.emoji}
+                    <Pictograma de={c.emoji} />
                   </span>
                 ))}
               </div>
               <div className={`globo${globo ? " on" : ""}`} aria-live="polite">
-                {globo}
+                {globo ? sinEmojis(globo) : null}
               </div>
               <Gato cara={cara} gesto={gesto} escaneando={escaneando} accesorio={juego.prenda} nombre={juego.nombreMichi} alTocar={tocarGato} />
             </div>
             <div className="acciones">
               {(
                 [
-                  ["alimentar", "🐟", "Comer"],
-                  ["jugar", "🧶", "Jugar"],
-                  ["mimar", "🤲", "Mimar"],
-                  ["dormir", "🌙", "Dormir"],
+                  ["alimentar", "pez", "Comer"],
+                  ["jugar", "ovillo", "Jugar"],
+                  ["mimar", "mano", "Mimar"],
+                  ["dormir", "luna", "Dormir"],
                 ] as const
               ).map(([id, icono, texto]) => (
                 <button key={id} type="button" className="acc" onClick={() => accionCuidado(id)}>
                   <span className="ic" aria-hidden="true">
-                    {icono}
+                    <Icono nombre={icono} />
                   </span>
                   <span className="tx">{texto}</span>
                 </button>
               ))}
               <button type="button" className={`acc destacada${pendiente ? " urgente" : ""}`} onClick={() => abrirTamizaje()}>
                 <span className="ic" aria-hidden="true">
-                  🫆
+                  <Icono nombre="huella" />
                 </span>
                 <span className="tx">Dedito</span>
               </button>
@@ -734,7 +736,7 @@ export function AppMichi() {
             {datos ? (
               <>
                 <div className="franja info">
-                  <span className="e">⏰</span>
+                  <span className="e"><Icono nombre="reloj" /></span>
                   <span>
                     El michi maúlla entre las <b>{textoVentana({ finJornada: datos.finJornada, sinHorarioFijo: datos.sinHorarioFijo })}</b>, cuando ya están en casa.
                   </span>
@@ -760,7 +762,7 @@ export function AppMichi() {
                             void resumen.refetch();
                             if (!hecha) {
                               setJuego((j) => ({ ...j, monedas: j.monedas + 20 }));
-                              celebrar("✅", "¡Control cumplido! +20 🐟");
+                              celebrar("✅", "¡Control cumplido! +20 pescaditos");
                             }
                           })
                           .catch((e: unknown) => avisar(mensajeDeError(e), "error"));
@@ -779,7 +781,7 @@ export function AppMichi() {
                         </span>
                       </div>
                       <div className="marca-ok" aria-hidden="true">
-                        {hecha ? "✅" : "⏳"}
+                        <Icono nombre={hecha ? "ok" : "espera"} />
                       </div>
                     </button>
                   );
@@ -842,8 +844,8 @@ export function AppMichi() {
         {vista === "aprender" ? (
           <section className="vista hoja" aria-label="Aprender">
             <div className="franja ok">
-              <span className="e">🎓</span>
-              <span>Cada lección da 🐟 y le sube el ánimo a tu michi.</span>
+              <span className="e"><Icono nombre="birrete" /></span>
+              <span>Cada lección da pescaditos y le sube el ánimo a tu michi.</span>
             </div>
             <div className="rotulo">Lecciones</div>
             {LECCIONES.map((l) => {
@@ -851,13 +853,13 @@ export function AppMichi() {
               return (
                 <button key={l.id} type="button" data-leccion={l.id} className={`leccion${ok ? " completa" : ""}`} onClick={() => setModal({ tipo: "leccion", id: l.id, paso: 0 })}>
                   <div className="emo" aria-hidden="true">
-                    {l.emo}
+                    <Pictograma de={l.emo} />
                   </div>
                   <div className="cont">
                     <b>{l.titulo}</b>
                     <span>{l.resumen}</span>
                   </div>
-                  <div className="estado">{ok ? "✅" : <span className="premio-leccion">+{l.premio}🐟</span>}</div>
+                  <div className="estado">{ok ? <Icono nombre="ok" titulo="Aprendida" /> : <span className="premio-leccion">+{l.premio} <Icono nombre="pez" /></span>}</div>
                 </button>
               );
             })}
@@ -882,10 +884,10 @@ export function AppMichi() {
                 return (
                   <button key={p.id} type="button" data-prenda={p.id} className={`prenda${puesta ? " puesta" : ""}${tiene ? "" : " bloqueada"}`} onClick={() => comprar(p.id)}>
                     <span className="em" aria-hidden="true">
-                      {p.emoji}
+                      <Pictograma de={p.emoji} />
                     </span>
                     <span className="nm">{p.nombre}</span>
-                    <span className="pr">{tiene ? (puesta ? "puesto" : "tocar") : `${p.precio} 🐟`}</span>
+                    <span className="pr">{tiene ? (puesta ? "Puesto" : "Ponérselo") : <>{p.precio} <Icono nombre="pez" titulo="pescaditos" /></>}</span>
                   </button>
                 );
               })}
@@ -894,7 +896,7 @@ export function AppMichi() {
             {LOGROS.map((l) => (
               <div key={l.id} className={`logro${juego.logros[l.id] ? " on" : ""}`}>
                 <div className="med" aria-hidden="true">
-                  {juego.logros[l.id] ? l.medalla : "🔒"}
+                  <Pictograma de={juego.logros[l.id] ? l.medalla : "🔒"} />
                 </div>
                 <div>
                   <b>{l.titulo}</b>
@@ -1010,15 +1012,15 @@ export function AppMichi() {
       <nav className="nav-michi" aria-label="Secciones">
         {(
           [
-            ["michi", "🐱", "Michi"],
-            ["agenda", "📅", "Agenda"],
-            ["aprender", "🎓", "Aprender"],
-            ["premios", "🏆", "Premios"],
+            ["michi", "gato", "Michi"],
+            ["agenda", "calendario", "Agenda"],
+            ["aprender", "libro", "Aprender"],
+            ["premios", "medalla", "Premios"],
           ] as const
         ).map(([id, icono, texto]) => (
           <button key={id} type="button" className={vista === id ? "on" : ""} aria-current={vista === id ? "page" : undefined} onClick={() => irA(id)}>
             <span className="ic" aria-hidden="true">
-              {icono}
+              <Icono nombre={icono} />
             </span>
             {texto}
             {id === "agenda" && pendiente ? <span className="punto-aviso" aria-label="Tamizaje pendiente" /> : null}
@@ -1035,11 +1037,11 @@ export function AppMichi() {
         }}
       >
         <div className="ico" aria-hidden="true">
-          {aviso?.icono ?? "🐱"}
+          <Pictograma de={aviso?.icono ?? "🐱"} />
         </div>
         <div className="txt">
-          <b>{aviso?.titulo}</b>
-          <span>{aviso?.cuerpo}</span>
+          <b>{aviso ? sinEmojis(aviso.titulo) : null}</b>
+          <span>{aviso ? sinEmojis(aviso.cuerpo) : null}</span>
         </div>
         <div className="hora">{aviso?.hora}</div>
       </div>
@@ -1048,9 +1050,9 @@ export function AppMichi() {
         <div className="premio" aria-live="polite">
           <div className="caja">
             <div className="grande" aria-hidden="true">
-              {premio.icono}
+              <Pictograma de={premio.icono} />
             </div>
-            <div className="msj">{premio.texto}</div>
+            <div className="msj">{sinEmojis(premio.texto)}</div>
           </div>
         </div>
       ) : null}
@@ -1073,7 +1075,7 @@ export function AppMichi() {
                 }}
               >
                 <div className="emoji-grande" aria-hidden="true">
-                  🐱
+                  <Icono nombre="gato" />
                 </div>
                 <h2 className="centrado">Hola, soy tu michi</h2>
                 <p className="centrado">Te voy a acompañar durante todo el tratamiento. Te recuerdo tus controles, te enseño cosas y cuido tus defensas.</p>
@@ -1170,7 +1172,7 @@ function VistaLeccion({ id, paso, aprendida, alAvanzar, alRetroceder }: { id: st
       </div>
       <p className="texto-leccion" dangerouslySetInnerHTML={{ __html: l.cuerpo[paso] ?? "" }} />
       <button type="button" id="siguienteLeccion" className="btn" onClick={alAvanzar}>
-        {!ultimo ? "Siguiente" : aprendida ? "Cerrar" : `¡Aprendido! +${l.premio} 🐟`}
+        {!ultimo ? "Siguiente" : aprendida ? "Cerrar" : `¡Aprendido! +${l.premio} pescaditos`}
       </button>
       {paso > 0 ? (
         <button type="button" className="btn fantasma" onClick={alRetroceder}>

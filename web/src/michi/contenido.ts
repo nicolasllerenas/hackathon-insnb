@@ -166,12 +166,15 @@ export const TEXTOS_RESULTADO: Record<EstadoPaciente, { emblema: string; titulo:
 };
 
 export const ACCESORIOS: Record<string, string> = {
-  gorro: '<path d="M104 60 L196 60 L186 24 L114 24 Z" fill="#2E1657"/><rect x="96" y="56" width="108" height="12" rx="6" fill="#A855F7"/>',
-  lazo: '<path d="M188 66 L212 50 L212 84 Z" fill="#FF6BB5"/><path d="M232 66 L208 50 L208 84 Z" fill="#FF6BB5"/><circle cx="210" cy="67" r="8" fill="#F472B6"/>',
+  gorro:
+    '<rect x="120" y="18" width="60" height="48" rx="6" fill="#2A1747"/><rect x="120" y="48" width="60" height="10" fill="#34D399"/><ellipse cx="150" cy="66" rx="46" ry="9" fill="#2A1747"/><path d="M128 26 v16" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>',
+  lazo: '<g transform="rotate(-18 196 76)"><path d="M196 76 L174 62 L174 90 Z" fill="#FF6BB5" stroke="#2A1747" stroke-width="3.5" stroke-linejoin="round"/><path d="M196 76 L218 62 L218 90 Z" fill="#FF6BB5" stroke="#2A1747" stroke-width="3.5" stroke-linejoin="round"/><circle cx="196" cy="76" r="7" fill="#FBBF24" stroke="#2A1747" stroke-width="3"/></g>',
   lentes:
-    '<rect x="92" y="108" width="52" height="42" rx="14" fill="#0B0518" opacity=".82"/><rect x="156" y="108" width="52" height="42" rx="14" fill="#0B0518" opacity=".82"/><rect x="142" y="124" width="18" height="6" fill="#0B0518" opacity=".82"/>',
-  corona: '<path d="M108 58 L120 26 L136 48 L150 20 L164 48 L180 26 L192 58 Z" fill="#FBBF24"/><circle cx="150" cy="38" r="6" fill="#FF6BB5"/>',
-  bufanda: '<path d="M96 196 Q150 224 204 196 L204 214 Q150 240 96 214 Z" fill="#22D3EE"/><path d="M196 210 L216 258 L192 254 L182 214 Z" fill="#0EA5E9"/>',
+    '<circle cx="124" cy="126" r="21" fill="#22D3EE" fill-opacity=".22" stroke="#2A1747" stroke-width="5"/><circle cx="176" cy="126" r="21" fill="#22D3EE" fill-opacity=".22" stroke="#2A1747" stroke-width="5"/><path d="M145 124 Q150 119 155 124" fill="none" stroke="#2A1747" stroke-width="4.5" stroke-linecap="round"/><path d="M110 114 q6 -6 13 -6 M162 114 q6 -6 13 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>',
+  corona:
+    '<path d="M118 70 L114 30 L134 50 L150 22 L166 50 L186 30 L182 70 Z" fill="#FBBF24" stroke="#2A1747" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="52" r="6" fill="#FF6BB5" stroke="#2A1747" stroke-width="2.5"/><circle cx="128" cy="60" r="3.5" fill="#22D3EE"/><circle cx="172" cy="60" r="3.5" fill="#22D3EE"/>',
+  bufanda:
+    '<path d="M104 178 Q150 202 196 178 L198 196 Q150 220 102 196 Z" fill="#FF6BB5" stroke="#2A1747" stroke-width="3.5" stroke-linejoin="round"/><path d="M116 190 v18 M134 196 v14 M168 196 v14 M186 190 v16" stroke="#2A1747" stroke-width="2" opacity=".35"/><path d="M174 202 L186 248 L166 246 L160 206 Z" fill="#FF6BB5" stroke="#2A1747" stroke-width="3.5" stroke-linejoin="round"/>',
   medico:
-    '<circle cx="206" cy="238" r="14" fill="none" stroke="#E9E2FF" stroke-width="5"/><path d="M206 224 C206 196 176 200 176 216" fill="none" stroke="#E9E2FF" stroke-width="5" stroke-linecap="round"/>',
+    '<path d="M120 192 C116 226 134 238 150 238 C166 238 184 226 180 192" fill="none" stroke="#2A1747" stroke-width="4.5" stroke-linecap="round"/><path d="M150 238 L150 250" stroke="#2A1747" stroke-width="4.5" stroke-linecap="round"/><circle cx="150" cy="258" r="9" fill="#F7F4FC" stroke="#2A1747" stroke-width="4"/><circle cx="150" cy="258" r="3" fill="#22D3EE"/>',
 };
