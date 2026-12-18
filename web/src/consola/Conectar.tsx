@@ -3,6 +3,7 @@ import { esErrorMichi, mensajeDeError } from "@compartido/errores";
 import { Campo } from "../componentes/Campo";
 import { useDatos } from "../datos/contexto";
 import { crearPlataforma } from "../datos/plataforma";
+import { Pictograma } from "../componentes/Iconos";
 
 export function ConectarServidor({ rechazado }: { rechazado: boolean }) {
   const { config, cambiarConfiguracion } = useDatos();
@@ -43,7 +44,7 @@ export function ConectarServidor({ rechazado }: { rechazado: boolean }) {
         {rechazado ? (
           <div className="franja ambar" role="status">
             <span className="e" aria-hidden="true">
-              ⚠️
+              <Pictograma de="⚠️" />
             </span>
             <span>El token guardado en este navegador ya no es válido. Ingrese el vigente.</span>
           </div>

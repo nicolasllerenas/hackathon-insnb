@@ -112,7 +112,7 @@ describe("app del michi", () => {
     const campo = await screen.findByPlaceholderText("XXXX-XXXX-XXXX", undefined, { timeout: 10_000 });
     await usuario.type(campo, "3f7a21c00a11");
     await usuario.click(screen.getByRole("button", { name: "¡Vamos!" }));
-    await waitFor(() => expect(screen.getByText("Michi de Ana Lucía")).toBeTruthy(), { timeout: 10_000 });
+    await waitFor(() => expect(screen.getByText("de Ana Lucía")).toBeTruthy(), { timeout: 10_000 });
     await usuario.click(screen.getByRole("button", { name: /Agenda/ }));
     expect(await screen.findByText(/El michi maúlla entre las/)).toBeTruthy();
     expect(screen.getAllByText("Control con Hematología").length).toBeGreaterThan(0);

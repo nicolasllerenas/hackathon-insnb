@@ -1,4 +1,4 @@
-import "@fontsource-variable/baloo-2";
+import "@fontsource/bungee";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "@fontsource-variable/jetbrains-mono";
 import "../estilos/base.css";

@@ -13,6 +13,7 @@ import { Campo } from "../componentes/Campo";
 import { Cargando } from "../componentes/Estados";
 import { Modal } from "../componentes/Modal";
 import { useAccion, usePaciente } from "../datos/consultas";
+import { Pictograma } from "../componentes/Iconos";
 
 interface Formulario {
   nombres: string;
@@ -428,7 +429,7 @@ function FormularioEnrolar({ base }: { base: Paciente | undefined }) {
         {!f.puedeViajarALima ? <div className="rejilla-campos">{texto("motivoImpedimento", "Motivo del impedimento", { ayuda: "Costo del pasaje, trabajo, otros hijos a cargo…" })}</div> : null}
 
         <div className="franja info">
-          <span className="e">📅</span>
+          <span className="e"><Pictograma de="📅" /></span>
           <span>
             {perfil.nombre}: control presencial cada {perfil.diasEntreControles} días, dedito en casa cada {perfil.diasEntreTamizajes} días. Riesgo de abandono{" "}
             {perfil.riesgoAbandono}.
@@ -510,7 +511,7 @@ function FormularioEnrolar({ base }: { base: Paciente | undefined }) {
           </ul>
           {!resultado.paciente.domicilio.puedeViajarALima ? (
             <div className="franja ambar">
-              <span className="e">🚌</span>
+              <span className="e"><Pictograma de="🚌" /></span>
               <span>
                 La familia no puede viajar a Lima. Si el tamizaje escala, la teleconsulta generará referencia a{" "}
                 <b>{proponerReferencia(resultado.paciente.domicilio, "hemograma_de_control").destino.nombre}</b> en lugar de citar en el INSN.

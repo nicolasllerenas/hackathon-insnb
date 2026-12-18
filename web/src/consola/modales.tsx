@@ -10,6 +10,7 @@ import { Campo } from "../componentes/Campo";
 import { Modal } from "../componentes/Modal";
 import { useAccion } from "../datos/consultas";
 import { nombreCompleto } from "./panel";
+import { Pictograma } from "../componentes/Iconos";
 
 function erroresPorCampo(e: unknown): Record<string, string> {
   if (!(e instanceof ErrorMichi)) return {};
@@ -64,7 +65,7 @@ export function ModalTeleconsulta({ paciente, tamizaje, estado, alCerrar }: { pa
           {nombreCompleto(paciente)} · {paciente.domicilio.provincia}, {paciente.domicilio.departamento}
         </p>
         <div className={`franja ${urgente ? "alerta" : "info"}`}>
-          <span className="e">{urgente ? "🚑" : "👩‍⚕️"}</span>
+          <span className="e"><Pictograma de={urgente ? "🚑" : "👩‍⚕️"} /></span>
           <span>
             {urgente
               ? "Modalidad en tiempo real. Compromiso de respuesta: 15 minutos, con ingreso por emergencia habilitado en paralelo."
@@ -206,7 +207,7 @@ export function ModalReferencia({ paciente, estado, tamizaje, alCerrar }: { paci
       ) : (
         <>
           <div className="franja ok" id="destinoReferencia">
-            <span className="e">🏥</span>
+            <span className="e"><Pictograma de="🏥" /></span>
             <span>
               <b>{propuesta.destino.nombre}</b> — {propuesta.destino.ciudad}, {propuesta.destino.departamento}.{" "}
               {propuesta.horasDeViajeEvitadas > 0 ? `Evita ${Math.round(propuesta.horasDeViajeEvitadas)} h de viaje ida y vuelta a Lima.` : ""}
@@ -215,7 +216,7 @@ export function ModalReferencia({ paciente, estado, tamizaje, alCerrar }: { paci
           <p className="descripcion">{propuesta.justificacion}</p>
           {propuesta.advertencias.map((a) => (
             <div key={a} className="franja ambar">
-              <span className="e">⚠️</span>
+              <span className="e"><Pictograma de="⚠️" /></span>
               <span>{a}</span>
             </div>
           ))}

@@ -13,6 +13,7 @@ import {
 } from "@compartido/dominio/referencias";
 import { mensajeDeError } from "@compartido/errores";
 import { Campo } from "../componentes/Campo";
+import { Pictograma } from "../componentes/Iconos";
 
 export function RedNacional() {
   const c = cobertura();
@@ -108,7 +109,7 @@ export function RedNacional() {
         ) : (
           <>
             <div className="franja ok">
-              <span className="e">🏥</span>
+              <span className="e"><Pictograma de="🏥" /></span>
               <span>
                 <b>{simulacion.destino.nombre}</b> — {simulacion.destino.ciudad}, {simulacion.destino.departamento}.{" "}
                 {simulacion.horasDeViajeEvitadas > 0 ? `Evita ${Math.round(simulacion.horasDeViajeEvitadas)} h de viaje ida y vuelta.` : ""}
@@ -116,7 +117,7 @@ export function RedNacional() {
             </div>
             {simulacion.advertencias.map((a) => (
               <div key={a} className="franja ambar">
-                <span className="e">⚠️</span>
+                <span className="e"><Pictograma de="⚠️" /></span>
                 <span>{a}</span>
               </div>
             ))}

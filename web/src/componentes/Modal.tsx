@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { Icono } from "./Iconos";
 
 interface Props {
   titulo: string;
@@ -58,7 +59,7 @@ export function Modal({ titulo, alCerrar, children, angosto = false, descripcion
     >
       <div ref={caja} className={`modal${angosto ? " angosto" : ""}`} role="dialog" aria-modal="true" aria-labelledby={idTitulo}>
         <button type="button" className="cerrar" onClick={alCerrar} aria-label="Cerrar">
-          ×
+          <Icono nombre="cerrar" />
         </button>
         <h2 id={idTitulo}>{titulo}</h2>
         {descripcion ? <p className="descripcion-modal">{descripcion}</p> : null}
